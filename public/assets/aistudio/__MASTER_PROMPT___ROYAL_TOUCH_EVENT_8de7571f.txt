@@ -1,0 +1,1187 @@
+# MASTER PROMPT — ROYAL TOUCH EVENT MANAGEMENT SYSTEM
+
+## 1. Project Introduction
+
+Act as an experienced full-stack web developer and UI/UX designer.
+
+Build a complete, fully functional, simple, lightweight and responsive Event Management System website named **Royal Touch Event**.
+
+This is a university Software Engineering project for the Department of Computer Science and Engineering at Uttara University, Bangladesh.
+
+The system should provide one centralized platform where clients can browse event packages, book events, manage guests, make demo payments and track their bookings. Administrators should be able to manage the entire event management process from a separate admin panel.
+
+The project must be easy to understand, develop, maintain, demonstrate and explain during a university presentation and viva.
+
+Do not overengineer the project.
+
+## 2. Technology Stack
+
+Use the following technologies:
+
+- Frontend: React.js with JavaScript
+- Build tool: Vite
+- Styling: Tailwind CSS
+- Routing: React Router
+- Icons: Lucide React
+- Backend: Firebase
+- Database: Firebase Cloud Firestore
+- Authentication: Firebase Authentication
+- Hosting: Firebase Hosting
+- State management: React Context API and React Hooks
+- Charts: Recharts, only where necessary
+
+Use the modular Firebase JavaScript SDK.
+
+Do not use:
+
+- Express.js backend
+- MongoDB
+- PostgreSQL
+- Docker
+- Redux
+- Microservices
+- Complicated server architecture
+- Paid third-party APIs
+- Real payment gateways
+- Gemini API or AI chatbot features
+- Unnecessary dependencies
+
+Firebase should handle the backend requirements.
+
+## 3. Branding and UI Design
+
+Website name: Royal Touch Event
+
+Tagline: "Turning Your Special Moments Into Royal Memories."
+
+Create a premium and elegant event management website with a simple and lightweight interface.
+
+Use the following color palette:
+
+- Primary Emerald Green: #064E3B
+- Royal Gold: #D4AF37
+- Ivory Background: #FFFFF0
+- White: #FFFFFF
+- Dark Text: #1F2937
+- Light Green: #ECFDF5
+
+Typography:
+
+- Headings: Playfair Display
+- Body: Poppins
+- Bangla: Hind Siliguri
+
+Design requirements:
+
+- Elegant typography
+- Clean navigation bar
+- Beautiful event photography
+- Professional package cards
+- Consistent buttons
+- Comfortable spacing
+- Subtle shadows
+- Responsive grid layouts
+- Minimal animations
+- Mobile-friendly navigation
+- Professional dashboards
+- Accessible forms and readable text
+
+Do not use excessive gradients, animations, glassmorphism or unnecessary decorative elements.
+
+The website should look like a real professional event management business, but its internal functionality should remain suitable for a university project.
+
+## 4. User Roles
+
+Create two authenticated user roles:
+
+### Client
+
+Clients can:
+
+- Register and log in
+- Browse event packages
+- Check event availability
+- Book events
+- View booking details
+- Track event status
+- Manage guest lists
+- Track RSVP responses
+- Make demo payments
+- View and print invoices
+- Receive notifications
+- Update their profile
+
+### Admin
+
+Administrators can:
+
+- View dashboard statistics
+- Manage clients
+- Manage events
+- Manage packages
+- Approve or reject bookings
+- Manage event schedules
+- Manage vendors
+- Create vendor work orders
+- Manage payments and expenses
+- Monitor guests and RSVP
+- Generate reports
+- Manage notifications
+- Manage website content
+
+For simplicity, Manager and Vendor responsibilities from the original project proposal should be integrated into the Admin Panel.
+
+Managers and vendors can be maintained as records without requiring separate login accounts or dashboards.
+
+## 5. Public Website Pages
+
+Create the following public pages:
+
+- Home
+- About Us
+- Services
+- Event Packages
+- Package Details
+- Gallery
+- Contact Us
+- Login
+- Register
+- Forgot Password
+
+Use reusable headers, footers, cards and buttons throughout the website.
+
+## 6. Homepage Design
+
+Create a beautiful and professional homepage containing the following sections.
+
+### Navigation Bar
+
+Include:
+
+- Royal Touch Event logo with a simple crown icon
+- Home
+- About
+- Services
+- Packages
+- Gallery
+- Contact
+- EN / বাংলা language switcher
+- Login button
+- Book Now button
+
+When a user is logged in, replace Login with a Dashboard or profile menu.
+
+### Hero Section
+
+Use a beautiful wedding or luxury event decoration image.
+
+Headline:
+
+"Making Every Celebration Extraordinary"
+
+Description:
+
+"From elegant weddings to unforgettable corporate events, Royal Touch Event brings your vision to life with professional planning and a royal touch."
+
+Buttons:
+
+- Explore Packages
+- Book Your Event
+
+### Our Services Section
+
+Display six event categories:
+
+- Wedding Events
+- Birthday Parties
+- Corporate Events
+- Engagement Ceremonies
+- Anniversary Celebrations
+- Cultural and Social Events
+
+Each service card should contain an image, title, short description and View Packages button.
+
+### Featured Packages
+
+Display three featured packages:
+
+**Silver Package — ৳25,000**
+
+- Basic decoration
+- Small event arrangement
+- Up to 100 guests
+- Basic event coordination
+
+**Gold Package — ৳55,000**
+
+- Premium decoration
+- Stage and lighting
+- Up to 250 guests
+- Photography
+- Event coordination
+
+**Royal Package — ৳95,000**
+
+- Luxury event decoration
+- Premium stage and lighting
+- Up to 500 guests
+- Photography and videography
+- Complete event coordination
+
+These are editable sample package prices for demonstration purposes.
+
+Each package should include:
+
+- Package image
+- Package name
+- Price
+- Included services
+- View Details button
+- Book Now button
+
+Load package information from Firestore.
+
+### How It Works
+
+Display four simple steps:
+
+1. Choose Your Package
+2. Select Your Event Date
+3. Confirm Your Booking
+4. Enjoy Your Event
+
+### Why Choose Us
+
+Include:
+
+- Professional Event Planning
+- Affordable Packages
+- Beautiful Decorations
+- Reliable Vendors
+- Easy Online Booking
+- Customer Satisfaction
+
+### Event Gallery
+
+Create a responsive gallery containing wedding, birthday, corporate and engagement event images.
+
+Use lightweight images and lazy loading.
+
+### Testimonials
+
+Display three clearly labeled sample customer testimonials for university demonstration.
+
+### Call-to-Action Section
+
+Headline:
+
+"Ready to Create an Unforgettable Event?"
+
+Button:
+
+"Book Your Event Today"
+
+### Footer
+
+Include:
+
+- Company logo and description
+- Quick links
+- Available services
+- Contact information
+- Bangladesh location
+- Social media icons
+- Copyright information
+
+Add a small footer line:
+
+"A University Software Engineering Project"
+
+## 7. Firebase Authentication
+
+Implement Firebase Authentication with:
+
+- Email and password registration
+- Email and password login
+- Google Sign-In
+- Password reset
+- Logout
+- Authentication persistence
+- Protected routes
+- Role-based authorization
+
+Registration fields:
+
+- Full name
+- Email
+- Phone number
+- Password
+- Confirm password
+
+Newly registered users must always receive the client role.
+
+Store user profile information in the Firestore users collection using their Firebase UID as the document ID.
+
+Do not allow public registration as an administrator.
+
+Explain in the README how to create the first administrator securely using the Firebase Console and assign the admin role to that user's Firestore document.
+
+After login:
+
+- Client redirects to /dashboard
+- Admin redirects to /admin
+
+Protect admin routes from unauthorized users.
+
+Also enforce authorization through Firestore Security Rules, not only frontend route protection.
+
+## 8. Event Packages and Booking System
+
+Clients must be able to browse and filter event packages by category.
+
+Each package should display:
+
+- Package name
+- Category
+- Price
+- Description
+- Maximum guests
+- Included services
+- Image
+- Availability status
+
+Create a simple booking form containing:
+
+- Client name
+- Email
+- Phone number
+- Event name
+- Event type
+- Selected package
+- Event date
+- Event time
+- Venue
+- Number of guests
+- Estimated budget
+- Additional requirements
+
+Booking workflow:
+
+1. Client selects a package.
+2. Client enters event details.
+3. System checks availability.
+4. Client submits booking request.
+5. Booking is saved in Firestore with Pending status.
+6. Admin reviews the booking.
+7. Admin approves or rejects the request.
+8. Client receives an in-app notification.
+9. Client can complete a demo payment after approval.
+10. Admin updates the event progress.
+
+Use the following booking statuses:
+
+- Pending
+- Confirmed
+- In Progress
+- Completed
+- Cancelled
+- Rejected
+
+Display these statuses using simple colored labels.
+
+## 9. Event Schedule and Double Booking Prevention
+
+Create a simple monthly calendar in the Admin Panel.
+
+The calendar should display confirmed and ongoing events.
+
+Allow the administrator to:
+
+- View scheduled events
+- View event dates
+- View event venues
+- Filter events by status
+- View event details
+
+Prevent double booking of the same venue or assigned team on the same date.
+
+For simplicity, treat each venue or assigned team as available for one event per day.
+
+Use deterministic Firestore reservation document IDs based on normalized venue or team identifiers and event dates.
+
+During booking approval, use a Firestore transaction to check and reserve the required venue and team together with the booking status update.
+
+If a reservation already exists for another booking, prevent approval and display:
+
+"This date is already booked. Please select another available date."
+
+Pending bookings should not permanently block dates.
+
+Release reservations when a confirmed booking is cancelled. If a date or resource changes, update the corresponding reservations atomically.
+
+Only administrators should be able to modify confirmed reservations.
+
+## 10. Client Dashboard
+
+Create a separate client dashboard with a responsive sidebar.
+
+Sidebar menu:
+
+- Overview
+- My Bookings
+- Book New Event
+- Guest List
+- Payments
+- Invoices
+- Notifications
+- My Profile
+- Logout
+
+The overview page should contain:
+
+- Welcome message
+- Total bookings
+- Upcoming events
+- Completed events
+- Pending payments
+- Recent bookings
+- Upcoming event details
+
+Clients must only be able to access their own private information.
+
+### My Bookings
+
+Display booking information in cards or a simple table.
+
+Include:
+
+- Booking ID
+- Event name
+- Event date
+- Package
+- Total amount
+- Payment status
+- Booking status
+- View Details button
+- Cancel Request button where appropriate
+
+### My Profile
+
+Allow clients to update their name, phone number and other basic profile information.
+
+Do not allow clients to modify their own role.
+
+## 11. Admin Panel
+
+Create a completely separate admin layout under /admin.
+
+Use an emerald green sidebar with gold accents and a clean, light dashboard background.
+
+Admin sidebar:
+
+- Dashboard
+- Bookings
+- Events
+- Calendar
+- Packages
+- Clients
+- Vendors
+- Work Orders
+- Guests & RSVP
+- Payments
+- Expenses
+- Notifications
+- Reports
+- Settings
+- Logout
+
+### Admin Dashboard Overview
+
+Display statistics cards:
+
+- Total Clients
+- Total Bookings
+- Pending Bookings
+- Upcoming Events
+- Completed Events
+- Total Revenue
+- Outstanding Payments
+- Total Expenses
+
+Include:
+
+- Simple monthly revenue chart
+- Booking status chart
+- Recent booking requests
+- Upcoming events table
+- Recent payment records
+
+All dashboard statistics should be calculated from actual Firestore records.
+
+Do not use fake hardcoded statistics.
+
+### Booking Management
+
+Allow the admin to:
+
+- View all bookings
+- Search bookings
+- Filter bookings by status
+- Approve bookings
+- Reject bookings
+- Cancel bookings
+- Update event progress
+- View booking details
+
+### Package Management
+
+Implement complete CRUD operations:
+
+- Create package
+- View packages
+- Edit package
+- Delete or deactivate package
+
+Package fields:
+
+- Name
+- Category
+- Price
+- Description
+- Services
+- Maximum guests
+- Image URL
+- Featured status
+- Active status
+
+Preserve historical package names and agreed prices inside existing bookings.
+
+Use image URLs instead of requiring a complicated file upload system.
+
+### Client Management
+
+Allow administrators to view registered clients, contact details, account status and booking history.
+
+Never display or store user passwords in Firestore.
+
+## 12. Vendor Management
+
+Create a simple vendor management module inside the Admin Panel.
+
+Vendor categories:
+
+- Catering
+- Photography
+- Decoration
+- Lighting
+- Sound System
+- Venue
+- Transportation
+
+Vendor fields:
+
+- Vendor name
+- Business name
+- Category
+- Phone
+- Email
+- Address
+- Service cost
+- Status
+
+Allow administrators to:
+
+- Add vendors
+- Edit vendors
+- View vendors
+- Deactivate vendors
+- Assign vendors to events
+
+### Vendor Work Orders
+
+Allow the administrator to create a work order containing:
+
+- Event
+- Assigned vendor
+- Work description
+- Event date
+- Agreed cost
+- Work status
+
+Work statuses:
+
+- Assigned
+- In Progress
+- Completed
+- Cancelled
+
+Provide a printable work order that can be shared manually with the vendor.
+
+Do not build a separate vendor portal.
+
+## 13. Guest and RSVP Management
+
+Allow clients to create guest lists for their own bookings.
+
+Guest fields:
+
+- Guest name
+- Phone number
+- Email
+- Number of attendees
+- RSVP status
+
+RSVP statuses:
+
+- Invited
+- Accepted
+- Declined
+- Pending
+
+Allow clients to:
+
+- Add guests
+- Edit guests
+- Remove guests
+- Update RSVP status
+- View total invited guests
+- View confirmed attendees
+- View pending responses
+
+Provide a simple invitation message that clients can copy and share manually.
+
+For this university project, RSVP responses may be recorded manually by the client or administrator.
+
+Do not implement a complicated public invitation system or external email service.
+
+## 14. Demo Payment System
+
+Create a simulated payment system for Bangladesh.
+
+Supported demo payment methods:
+
+- bKash
+- Nagad
+- Rocket
+- Credit/Debit Card
+- Cash Payment
+
+Clearly label the payment page:
+
+"Demo Payment — No Real Money Will Be Charged."
+
+Do not integrate real payment APIs.
+
+Do not collect actual card numbers, PINs, OTPs or banking credentials.
+
+Payment workflow:
+
+1. Client selects a payment method.
+2. Client enters the amount and optional demo transaction reference.
+3. A payment request is saved in Firestore.
+4. Admin verifies or rejects the simulated payment.
+5. Verified payments update the remaining balance.
+6. An invoice or payment receipt becomes available.
+
+Support:
+
+- Advance payment
+- Partial payment
+- Full payment
+- Remaining balance
+
+Payment statuses:
+
+- Unpaid
+- Pending Verification
+- Partially Paid
+- Paid
+- Rejected
+
+Validate payment amounts and prevent overpayments.
+
+Only administrator-verified demo payments should count toward collected revenue.
+
+## 15. Invoice Management
+
+Create a simple printable invoice page.
+
+Include:
+
+- Royal Touch Event logo
+- Invoice number
+- Booking ID
+- Client name
+- Event name
+- Event date
+- Package price
+- Total amount
+- Amount paid
+- Remaining balance
+- Payment method
+- Payment status
+
+Add:
+
+- Print Invoice button
+- Save as PDF using the browser's print functionality
+
+Use a print-friendly layout.
+
+Do not use unnecessary PDF generation libraries.
+
+## 16. Budget and Expense Tracking
+
+Create a basic expense tracking module in the Admin Panel.
+
+Expense fields:
+
+- Event
+- Expense category
+- Description
+- Amount
+- Date
+
+Expense categories:
+
+- Decoration
+- Catering
+- Photography
+- Venue
+- Transportation
+- Other
+
+Display:
+
+- Total event budget
+- Collected payments
+- Remaining customer dues
+- Total expenses
+- Estimated profit
+
+Calculation:
+
+Estimated Profit = Confirmed Event Value − Total Expenses
+
+Collected Cash Balance = Verified Payments − Total Expenses
+
+All calculations should use actual stored values.
+
+## 17. Notifications
+
+Implement simple Firebase-based in-app notifications.
+
+Create notifications for:
+
+- New booking
+- Booking confirmation
+- Booking rejection
+- Payment verification
+- Event status update
+- Booking cancellation
+- Upcoming event reminder created by an admin
+
+Display a notification bell with an unread count.
+
+Allow users to mark notifications as read.
+
+For email and SMS notifications mentioned in the original proposal, provide simulated notification records and message previews.
+
+Clearly label them as simulated email or SMS messages.
+
+Do not claim that actual messages have been delivered.
+
+Do not use paid email or SMS services.
+
+## 18. Reports
+
+Create a simple reports page in the Admin Panel.
+
+Include:
+
+- Total bookings report
+- Monthly bookings report
+- Monthly revenue report
+- Outstanding payment report
+- Expenses report
+- Popular packages report
+- Completed and cancelled events report
+
+Allow filtering by date range.
+
+Use simple charts and tables.
+
+Provide:
+
+- Export CSV
+- Print Report
+
+Avoid complicated analytics or reporting systems.
+
+## 19. Firestore Database Structure
+
+Use a simple Firestore database structure with the following collections:
+
+- users
+- packages
+- bookings
+- reservations
+- vendors
+- workOrders
+- guests
+- payments
+- expenses
+- notifications
+- contactMessages
+- settings
+
+Use document references or IDs to connect related records.
+
+Recommended document fields:
+
+**users**
+
+uid, name, email, phone, role, createdAt
+
+**packages**
+
+name, category, price, description, services, maxGuests, imageUrl, featured, active, createdAt
+
+**bookings**
+
+userId, packageId, packageName, eventName, eventType, eventDate, eventTime, venue, venueKey, teamId, guestCount, totalAmount, additionalRequirements, status, createdAt, updatedAt
+
+**reservations**
+
+bookingId, resourceType, resourceId, eventDate, createdAt
+
+**vendors**
+
+name, businessName, category, phone, email, address, serviceCost, status
+
+**workOrders**
+
+bookingId, vendorId, description, agreedCost, eventDate, status
+
+**guests**
+
+bookingId, userId, name, email, phone, attendees, rsvpStatus
+
+**payments**
+
+bookingId, userId, amount, method, transactionReference, status, createdAt
+
+**expenses**
+
+bookingId, category, description, amount, date
+
+**notifications**
+
+userId, title, message, type, isRead, createdAt
+
+Use Firebase server timestamps for creation and update timestamps.
+
+Store monetary amounts as integer BDT values for simplicity.
+
+Calculate payment balances from verified payments instead of trusting client-submitted totals.
+
+Do not create unnecessary collections or complex nested database structures.
+
+## 20. Firebase Security
+
+Generate a complete firestore.rules file.
+
+Implement security rules ensuring:
+
+- Public users can read active packages and public website settings.
+- Only authenticated users can submit bookings.
+- Newly registered users cannot assign themselves admin privileges.
+- Clients can only access their own bookings.
+- Clients cannot change agreed prices, ownership or administrative booking statuses.
+- Clients can only manage guests belonging to their own bookings.
+- Clients can submit pending demo payment requests for their own bookings.
+- Clients cannot verify their own payments.
+- Only administrators can manage packages, vendors, work orders and reservations.
+- Only administrators can approve bookings and verify payments.
+- Clients cannot modify their own roles.
+- Private customer information is protected.
+
+Validate permitted fields, data types, ownership and important status changes in the security rules.
+
+Validate booking package prices against the corresponding package document.
+
+Use Firestore transactions for operations that require multiple consistent database updates.
+
+Do not use publicly readable or writable Firestore test-mode rules.
+
+Do not include Firebase Admin SDK credentials or service account private keys in the frontend.
+
+Use environment variables for Firebase configuration.
+
+Create a .env.example file:
+
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+
+If Firebase is not configured, display a helpful configuration message instead of crashing or pretending that live database operations have succeeded.
+
+## 21. English and Bangla Language Support
+
+Add a simple EN / বাংলা language switcher.
+
+Use a lightweight translation dictionary with React Context.
+
+Translate:
+
+- Navigation
+- Homepage content
+- Buttons
+- Authentication forms
+- Booking forms
+- Dashboard labels
+- Status messages
+- Common error messages
+
+Save the selected language in localStorage.
+
+Use English as the default language.
+
+Use BDT (৳) throughout the application.
+
+Use Asia/Dhaka timezone for displaying event schedules and Bangladesh date formatting.
+
+## 22. Recommended Folder Structure
+
+Keep the source code organized and beginner-friendly.
+
+Use a structure similar to:
+
+```text
+royal-touch-event/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── PackageCard.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   └── LoadingSpinner.jsx
+│   ├── layouts/
+│   │   ├── PublicLayout.jsx
+│   │   ├── ClientLayout.jsx
+│   │   └── AdminLayout.jsx
+│   ├── pages/
+│   │   ├── public/
+│   │   ├── client/
+│   │   └── admin/
+│   ├── context/
+│   │   ├── AuthContext.jsx
+│   │   └── LanguageContext.jsx
+│   ├── firebase/
+│   │   └── config.js
+│   ├── services/
+│   │   ├── bookingService.js
+│   │   ├── packageService.js
+│   │   └── paymentService.js
+│   ├── utils/
+│   ├── translations/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── .env.example
+├── .gitignore
+├── firebase.json
+├── firestore.rules
+├── firestore.indexes.json
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+Avoid creating excessive files, abstraction layers or enterprise design patterns.
+
+## 23. Sample Data
+
+Provide clearly labeled demonstration data:
+
+- 6 event categories
+- 6 event packages
+- 6 gallery images
+- 5 sample vendors
+- 3 sample testimonials
+- Sample booking and payment records for testing
+
+Provide an admin-only sample data initialization option or documented setup process.
+
+Do not automatically insert sample data repeatedly.
+
+Do not mix sample records with genuine records without clearly identifying them.
+
+All created data must be editable.
+
+## 24. Development Phases
+
+Follow the five-sprint Agile Scrum methodology from the university project proposal.
+
+### Sprint 1: Foundation and Authentication
+
+- Initialize React project
+- Configure Tailwind CSS
+- Configure Firebase
+- Create homepage and public layouts
+- Implement registration and login
+- Implement role-based protected routes
+
+### Sprint 2: Events, Packages and Calendar
+
+- Create services and packages pages
+- Create package management
+- Build event scheduling calendar
+- Implement date availability checks
+
+### Sprint 3: Bookings and Vendors
+
+- Build booking forms
+- Create client dashboard
+- Create admin booking management
+- Implement double booking prevention
+- Build vendor management and work orders
+
+### Sprint 4: Payments, Invoices and RSVP
+
+- Build demo payments
+- Build invoice pages
+- Implement expense and budget tracking
+- Build guest lists and RSVP management
+
+### Sprint 5: Notifications, Reports and Deployment
+
+- Implement notifications
+- Build admin reports
+- Complete Bangla translation
+- Finalize Firebase security rules
+- Test all features
+- Fix errors
+- Prepare Firebase Hosting deployment
+- Complete README documentation
+
+Each sprint should end with a working and tested feature set.
+
+## 25. General Development Requirements
+
+Make sure that:
+
+- Every button has a working purpose.
+- Every form has input validation.
+- All navigation links work correctly.
+- CRUD operations use Firestore.
+- Loading states are displayed.
+- Success and error messages are displayed.
+- Empty states are handled properly.
+- Delete actions require confirmation.
+- Pages are mobile responsive.
+- Dashboards have functional search and filters.
+- Images use lazy loading.
+- Components are reusable.
+- Code is readable and beginner-friendly.
+- No unnecessary APIs are used.
+- No real payments are processed.
+- No sensitive information is exposed.
+- No important feature is left as a TODO or non-functional placeholder.
+- The application builds successfully without errors.
+
+## 26. Testing Requirements
+
+Test the following complete user journey:
+
+1. Register a new client.
+2. Log in using email or Google.
+3. Browse packages.
+4. Submit an event booking.
+5. Log in as administrator.
+6. Approve the booking.
+7. Attempt a conflicting booking and verify that it cannot be approved.
+8. Assign a vendor.
+9. Add guests and update RSVP status.
+10. Submit a demo payment.
+11. Verify payment as administrator.
+12. View and print an invoice.
+13. Complete the event.
+14. Review updated dashboard statistics and reports.
+15. Confirm that clients cannot access other clients' records or administrator features.
+
+Test desktop and mobile layouts.
+
+Include a simple manual test checklist in the README.
+
+## 27. Documentation and Deployment
+
+Create a complete README.md containing:
+
+- Project overview
+- Features
+- Technology stack
+- System architecture
+- Folder structure
+- Firestore database structure
+- Firebase setup instructions
+- Email/password authentication setup
+- Google Sign-In setup and authorized domains
+- Administrator account setup
+- Environment variable configuration
+- Firestore security rules deployment
+- Local development instructions
+- Firebase Hosting deployment instructions
+- Demo payment explanation
+- Known project limitations
+- Testing checklist
+
+Include these local development commands:
+
+```bash
+npm install
+npm run dev
+```
+
+Production build:
+
+```bash
+npm run build
+```
+
+Production preview:
+
+```bash
+npm run preview
+```
+
+Explain how to deploy the dist directory to Firebase Hosting using the Firebase CLI.
+
+Configure Firebase Hosting with a single-page application rewrite so that React Router routes work after page refresh.
+
+## 28. Final Instructions
+
+Start building the actual application immediately.
+
+Do not only provide a project plan, explanation or design mockup. Generate the complete working website and necessary source code files inside the Google AI Studio project.
+
+First, create the foundation and beautiful homepage. Then progressively implement authentication, Firebase integration, client dashboard, admin panel and all required modules.
+
+Continue through all five development phases while maintaining the existing functionality.
+
+Review and fix build errors before completing the project.
+
+Keep the application lightweight, simple and easy for university students to understand.
+
+Prioritize functional features over unnecessary visual complexity.
+
+The final result should be an elegant, responsive, working Event Management System named Royal Touch Event, with a complete Firebase backend, client dashboard and separate admin panel.
+
+Do not add features outside these requirements unless they are essential for functionality or security.
+
+Build the project now.

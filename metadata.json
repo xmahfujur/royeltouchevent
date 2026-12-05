@@ -1,0 +1,8 @@
+{
+  "name": "Royal Touch Event",
+  "description": "Turning Your Special Moments Into Royal Memories. A complete Event Management System with Firebase backend, client dashboard, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

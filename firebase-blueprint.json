@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered client or administrator profile stored under their Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 240 },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Event service package offered by Royal Touch Event.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Wedding", "Birthday", "Corporate", "Engagement", "Anniversary", "Cultural & Social"] },
+        "price": { "type": "integer" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "services": { "type": "array" },
+        "maxGuests": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "description", "services", "maxGuests", "imageUrl", "featured", "active", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Client event booking request with snapshot of package name and agreed BDT price.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "clientPhone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "packageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "packageName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "eventName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "eventType": { "type": "string", "enum": ["Wedding", "Birthday", "Corporate", "Engagement", "Anniversary", "Cultural & Social"] },
+        "eventDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "eventTime": { "type": "string", "maxLength": 30 },
+        "venue": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "venueKey": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9_\\-]+$" },
+        "teamId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-z0-9_\\-]+$" },
+        "guestCount": { "type": "integer" },
+        "estimatedBudget": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "additionalRequirements": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "In Progress", "Completed", "Cancelled", "Rejected"] },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "clientName", "clientEmail", "clientPhone", "packageId", "packageName", "eventName", "eventType", "eventDate", "eventTime", "venue", "venueKey", "teamId", "guestCount", "estimatedBudget", "totalAmount", "additionalRequirements", "status", "createdAt", "updatedAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Deterministic venue or team reservation document preventing double booking on the same date.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resourceType": { "type": "string", "enum": ["venue", "team"] },
+        "resourceId": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9_\\-]+$" },
+        "eventDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "resourceType", "resourceId", "eventDate", "createdAt"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "External service vendor maintained by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Catering", "Photography", "Decoration", "Lighting", "Sound System", "Venue", "Transportation"] },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "serviceCost": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "businessName", "category", "phone", "email", "address", "serviceCost", "status", "createdAt", "updatedAt"]
+    },
+    "WorkOrder": {
+      "title": "WorkOrder",
+      "description": "Administrator-issued vendor assignment for an event booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "vendorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vendorName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "agreedCost": { "type": "integer" },
+        "eventDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["Assigned", "In Progress", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "eventName", "vendorId", "vendorName", "description", "agreedCost", "eventDate", "status", "createdAt", "updatedAt"]
+    },
+    "Guest": {
+      "title": "Guest",
+      "description": "Guest list entry and RSVP status belonging to a specific booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "attendees": { "type": "integer" },
+        "rsvpStatus": { "type": "string", "enum": ["Invited", "Accepted", "Declined", "Pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "userId", "name", "email", "phone", "attendees", "rsvpStatus", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Simulated Bangladesh demo payment request (bKash, Nagad, Rocket, Card, Cash).",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "amount": { "type": "integer" },
+        "method": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "Credit/Debit Card", "Cash Payment"] },
+        "transactionReference": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Pending Verification", "Verified", "Rejected"] },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "userId", "eventName", "amount", "method", "transactionReference", "status", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Admin-tracked event operational expense in integer BDT.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Decoration", "Catering", "Photography", "Venue", "Transportation", "Other"] },
+        "description": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "amount": { "type": "integer" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "eventName", "category", "description", "amount", "date", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification and simulated email/SMS preview record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "type": { "type": "string", "enum": ["booking", "payment", "status", "reminder", "system"] },
+        "channel": { "type": "string", "enum": ["in-app", "simulated-email", "simulated-sms"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "channel", "isRead", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact form inquiry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["New", "Read", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "subject", "message", "status", "createdAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Public website settings and content managed by administrators.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "heroHeadline": { "type": "string", "maxLength": 200 },
+        "heroDescription": { "type": "string", "maxLength": 600 },
+        "sampleSeeded": { "type": "boolean" },
+        "packagesSeeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "tagline", "phone", "email", "address", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "User profiles keyed by Firebase Auth UID." },
+    "/packages/{packageId}": { "schema": { "$ref": "#/entities/Package" }, "description": "Publicly readable active event packages; admin-managed." },
+    "/bookings/{bookingId}": { "schema": { "$ref": "#/entities/Booking" }, "description": "Event bookings scoped to client owner or admin." },
+    "/reservations/{reservationId}": { "schema": { "$ref": "#/entities/Reservation" }, "description": "Deterministic venue and team date reservations preventing double booking." },
+    "/vendors/{vendorId}": { "schema": { "$ref": "#/entities/Vendor" }, "description": "Admin-managed event vendors." },
+    "/workOrders/{workOrderId}": { "schema": { "$ref": "#/entities/WorkOrder" }, "description": "Admin-managed vendor work orders." },
+    "/guests/{guestId}": { "schema": { "$ref": "#/entities/Guest" }, "description": "Client-owned guest lists and RSVP records." },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Demo payment requests and admin verification statuses." },
+    "/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" }, "description": "Admin-tracked event operational expenses." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications and simulated email/SMS logs." },
+    "/contactMessages/{messageId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Public contact inquiries readable only by admins." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/Setting" }, "description": "Website branding and contact settings." }
+  }
+}

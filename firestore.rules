@@ -1,0 +1,524 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net — Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Security Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email.lower() in [
+        'usmahfujur@gmail.com',
+        'maruf.t@uttaraunvierstiy.edu.bd',
+        'maruf.t@uttarauniversity.edu.bd'
+      ];
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'email', 'phone', 'address', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+        (!('address' in data) || (data.address is string && data.address.size() <= 240)) &&
+        data.role in ['client', 'admin'] &&
+        data.status in ['active', 'inactive'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPackage(data) {
+      return data.keys().hasAll(['name', 'category', 'price', 'description', 'services', 'maxGuests', 'imageUrl', 'featured', 'active', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'category', 'price', 'description', 'services', 'maxGuests', 'imageUrl', 'featured', 'active', 'isSample', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.category in ['Wedding', 'Birthday', 'Corporate', 'Engagement', 'Anniversary', 'Cultural & Social'] &&
+        data.price is int && data.price >= 0 && data.price <= 50000000 &&
+        data.description is string && data.description.size() >= 5 && data.description.size() <= 1200 &&
+        data.services is list && data.services.size() >= 1 && data.services.size() <= 20 && data.services[0] is string &&
+        data.maxGuests is int && data.maxGuests >= 1 && data.maxGuests <= 10000 &&
+        data.imageUrl is string && data.imageUrl.size() <= 500 &&
+        data.featured is bool &&
+        data.active is bool &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll(['userId', 'clientName', 'clientEmail', 'clientPhone', 'packageId', 'packageName', 'eventName', 'eventType', 'eventDate', 'eventTime', 'venue', 'venueKey', 'teamId', 'guestCount', 'estimatedBudget', 'totalAmount', 'additionalRequirements', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'clientName', 'clientEmail', 'clientPhone', 'packageId', 'packageName', 'eventName', 'eventType', 'eventDate', 'eventTime', 'venue', 'venueKey', 'teamId', 'guestCount', 'estimatedBudget', 'totalAmount', 'additionalRequirements', 'status', 'isSample', 'createdAt', 'updatedAt']) &&
+        isValidId(data.userId) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.clientEmail is string && data.clientEmail.size() >= 3 && data.clientEmail.size() <= 160 &&
+        data.clientPhone is string && data.clientPhone.size() >= 5 && data.clientPhone.size() <= 30 &&
+        isValidId(data.packageId) &&
+        data.packageName is string && data.packageName.size() >= 2 && data.packageName.size() <= 120 &&
+        data.eventName is string && data.eventName.size() >= 2 && data.eventName.size() <= 160 &&
+        data.eventType in ['Wedding', 'Birthday', 'Corporate', 'Engagement', 'Anniversary', 'Cultural & Social'] &&
+        data.eventDate is string && data.eventDate.size() == 10 && data.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.eventTime is string && data.eventTime.size() >= 1 && data.eventTime.size() <= 30 &&
+        data.venue is string && data.venue.size() >= 2 && data.venue.size() <= 180 &&
+        data.venueKey is string && data.venueKey.size() >= 2 && data.venueKey.size() <= 100 && data.venueKey.matches('^[a-z0-9_\\-]+$') &&
+        data.teamId is string && data.teamId.size() >= 2 && data.teamId.size() <= 64 && data.teamId.matches('^[a-z0-9_\\-]+$') &&
+        data.guestCount is int && data.guestCount >= 1 && data.guestCount <= 10000 &&
+        data.estimatedBudget is int && data.estimatedBudget >= 0 && data.estimatedBudget <= 100000000 &&
+        data.totalAmount is int && data.totalAmount >= 0 && data.totalAmount <= 50000000 &&
+        data.additionalRequirements is string && data.additionalRequirements.size() <= 1000 &&
+        data.status in ['Pending', 'Confirmed', 'In Progress', 'Completed', 'Cancelled', 'Rejected'] &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReservation(data) {
+      return data.keys().hasAll(['bookingId', 'resourceType', 'resourceId', 'eventDate', 'createdAt']) &&
+        data.keys().hasOnly(['bookingId', 'resourceType', 'resourceId', 'eventDate', 'createdAt']) &&
+        isValidId(data.bookingId) &&
+        data.resourceType in ['venue', 'team'] &&
+        data.resourceId is string && data.resourceId.size() >= 2 && data.resourceId.size() <= 100 && data.resourceId.matches('^[a-z0-9_\\-]+$') &&
+        data.eventDate is string && data.eventDate.size() == 10 && data.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidVendor(data) {
+      return data.keys().hasAll(['name', 'businessName', 'category', 'phone', 'email', 'address', 'serviceCost', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'businessName', 'category', 'phone', 'email', 'address', 'serviceCost', 'status', 'isSample', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 160 &&
+        data.category in ['Catering', 'Photography', 'Decoration', 'Lighting', 'Sound System', 'Venue', 'Transportation'] &&
+        data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 30 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.address is string && data.address.size() <= 240 &&
+        data.serviceCost is int && data.serviceCost >= 0 && data.serviceCost <= 50000000 &&
+        data.status in ['Active', 'Inactive'] &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkOrder(data) {
+      return data.keys().hasAll(['bookingId', 'eventName', 'vendorId', 'vendorName', 'description', 'agreedCost', 'eventDate', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['bookingId', 'eventName', 'vendorId', 'vendorName', 'description', 'agreedCost', 'eventDate', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.bookingId) &&
+        data.eventName is string && data.eventName.size() >= 2 && data.eventName.size() <= 160 &&
+        isValidId(data.vendorId) &&
+        data.vendorName is string && data.vendorName.size() >= 2 && data.vendorName.size() <= 160 &&
+        data.description is string && data.description.size() >= 3 && data.description.size() <= 800 &&
+        data.agreedCost is int && data.agreedCost >= 0 && data.agreedCost <= 50000000 &&
+        data.eventDate is string && data.eventDate.size() == 10 && data.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.status in ['Assigned', 'In Progress', 'Completed', 'Cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGuest(data) {
+      return data.keys().hasAll(['bookingId', 'userId', 'name', 'email', 'phone', 'attendees', 'rsvpStatus', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['bookingId', 'userId', 'name', 'email', 'phone', 'attendees', 'rsvpStatus', 'createdAt', 'updatedAt']) &&
+        isValidId(data.bookingId) &&
+        isValidId(data.userId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() <= 30 &&
+        data.attendees is int && data.attendees >= 1 && data.attendees <= 50 &&
+        data.rsvpStatus in ['Invited', 'Accepted', 'Declined', 'Pending'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['bookingId', 'userId', 'eventName', 'amount', 'method', 'transactionReference', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['bookingId', 'userId', 'eventName', 'amount', 'method', 'transactionReference', 'status', 'isSample', 'createdAt', 'updatedAt']) &&
+        isValidId(data.bookingId) &&
+        isValidId(data.userId) &&
+        data.eventName is string && data.eventName.size() >= 2 && data.eventName.size() <= 160 &&
+        data.amount is int && data.amount >= 1 && data.amount <= 50000000 &&
+        data.method in ['bKash', 'Nagad', 'Rocket', 'Credit/Debit Card', 'Cash Payment'] &&
+        data.transactionReference is string && data.transactionReference.size() <= 80 &&
+        data.status in ['Pending Verification', 'Verified', 'Rejected'] &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidExpense(data) {
+      return data.keys().hasAll(['bookingId', 'eventName', 'category', 'description', 'amount', 'date', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['bookingId', 'eventName', 'category', 'description', 'amount', 'date', 'createdAt', 'updatedAt']) &&
+        isValidId(data.bookingId) &&
+        data.eventName is string && data.eventName.size() >= 2 && data.eventName.size() <= 160 &&
+        data.category in ['Decoration', 'Catering', 'Photography', 'Venue', 'Transportation', 'Other'] &&
+        data.description is string && data.description.size() >= 2 && data.description.size() <= 400 &&
+        data.amount is int && data.amount >= 1 && data.amount <= 50000000 &&
+        data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['userId', 'title', 'message', 'type', 'channel', 'isRead', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'title', 'message', 'type', 'channel', 'isRead', 'createdAt']) &&
+        isValidId(data.userId) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        data.message is string && data.message.size() >= 2 && data.message.size() <= 800 &&
+        data.type in ['booking', 'payment', 'status', 'reminder', 'system'] &&
+        data.channel in ['in-app', 'simulated-email', 'simulated-sms'] &&
+        data.isRead is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'phone', 'subject', 'message', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'email', 'phone', 'subject', 'message', 'status', 'createdAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() <= 30 &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160 &&
+        data.message is string && data.message.size() >= 5 && data.message.size() <= 1500 &&
+        data.status in ['New', 'Read', 'Resolved'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSetting(data) {
+      return data.keys().hasAll(['companyName', 'tagline', 'phone', 'email', 'address', 'updatedAt']) &&
+        data.keys().hasOnly(['companyName', 'tagline', 'phone', 'email', 'address', 'heroHeadline', 'heroDescription', 'sampleSeeded', 'packagesSeeded', 'updatedAt']) &&
+        data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 120 &&
+        data.tagline is string && data.tagline.size() >= 2 && data.tagline.size() <= 200 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.address is string && data.address.size() <= 300 &&
+        (!('heroHeadline' in data) || (data.heroHeadline is string && data.heroHeadline.size() <= 200)) &&
+        (!('heroDescription' in data) || (data.heroDescription is string && data.heroDescription.size() <= 600)) &&
+        (!('sampleSeeded' in data) || data.sampleSeeded is bool) &&
+        (!('packagesSeeded' in data) || data.packagesSeeded is bool) &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+
+    // USERS — PII strictly isolated to owner or admin; self-registration restricted to role == 'client'
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        isValidUser(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (request.auth.uid == userId && incoming().role == 'client' && incoming().status == 'active') ||
+          (isBootstrappedAdmin() && request.auth.uid == userId && incoming().role == 'admin' && incoming().status == 'active')
+        );
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (request.auth.uid == userId && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'address', 'updatedAt'])) ||
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'address', 'status', 'role', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // PACKAGES — Public read for active packages; admin full CRUD
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isVerified() &&
+        isValidId(packageId) &&
+        isValidPackage(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidId(packageId) &&
+        isValidPackage(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'price', 'description', 'services', 'maxGuests', 'imageUrl', 'featured', 'active', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(packageId) && isAdmin();
+    }
+
+    // BOOKINGS — Owner/Admin read; price verified against package doc on client create
+    match /bookings/{bookingId} {
+      allow get: if isSignedIn() && isValidId(bookingId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/packages/$(incoming().packageId)) &&
+        (
+          (
+            incoming().userId == request.auth.uid &&
+            incoming().status == 'Pending' &&
+            incoming().totalAmount == get(/databases/$(database)/documents/packages/$(incoming().packageId)).data.price &&
+            (!('isSample' in incoming()) || incoming().isSample == false)
+          ) ||
+          isAdmin()
+        );
+      allow update: if isVerified() &&
+        isValidId(bookingId) &&
+        isValidBooking(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().packageId == existing().packageId &&
+        incoming().packageName == existing().packageName &&
+        incoming().totalAmount == existing().totalAmount &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            existing().userId == request.auth.uid &&
+            existing().status == 'Pending' &&
+            incoming().status == 'Cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'eventDate', 'eventTime', 'venue', 'venueKey', 'teamId', 'guestCount', 'additionalRequirements', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(bookingId) && isAdmin();
+    }
+
+    // RESERVATIONS — Deterministic venue/team date locks preventing double booking
+    match /reservations/{reservationId} {
+      allow get: if isSignedIn() && isValidId(reservationId);
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(reservationId) &&
+        isValidReservation(incoming()) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidId(reservationId) &&
+        isValidReservation(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['bookingId', 'resourceType', 'resourceId', 'eventDate']);
+      allow delete: if isVerified() && isValidId(reservationId) && isAdmin();
+    }
+
+    // VENDORS — Admin only
+    match /vendors/{vendorId} {
+      allow get: if isValidId(vendorId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(vendorId) &&
+        isValidVendor(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidId(vendorId) &&
+        isValidVendor(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'businessName', 'category', 'phone', 'email', 'address', 'serviceCost', 'status', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(vendorId) && isAdmin();
+    }
+
+    // WORK ORDERS — Admin only
+    match /workOrders/{workOrderId} {
+      allow get: if isValidId(workOrderId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(workOrderId) &&
+        isValidWorkOrder(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/bookings/$(incoming().bookingId)) &&
+        exists(/databases/$(database)/documents/vendors/$(incoming().vendorId)) &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidId(workOrderId) &&
+        isValidWorkOrder(incoming()) &&
+        incoming().bookingId == existing().bookingId &&
+        incoming().vendorId == existing().vendorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['description', 'agreedCost', 'eventDate', 'status', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(workOrderId) && isAdmin();
+    }
+
+    // GUESTS — Scoped to booking owner or admin
+    match /guests/{guestId} {
+      allow get: if isSignedIn() && isValidId(guestId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(guestId) &&
+        isValidGuest(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/bookings/$(incoming().bookingId)) &&
+        (
+          (
+            incoming().userId == request.auth.uid &&
+            get(/databases/$(database)/documents/bookings/$(incoming().bookingId)).data.userId == request.auth.uid
+          ) ||
+          isAdmin()
+        );
+      allow update: if isVerified() &&
+        isValidId(guestId) &&
+        isValidGuest(incoming()) &&
+        incoming().bookingId == existing().bookingId &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (existing().userId == request.auth.uid || isAdmin()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email', 'phone', 'attendees', 'rsvpStatus', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(guestId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // PAYMENTS — Clients submit pending requests for own bookings; only admins verify/reject
+    match /payments/{paymentId} {
+      allow get: if isSignedIn() && isValidId(paymentId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(paymentId) &&
+        isValidPayment(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/bookings/$(incoming().bookingId)) &&
+        (
+          (
+            incoming().userId == request.auth.uid &&
+            incoming().status == 'Pending Verification' &&
+            get(/databases/$(database)/documents/bookings/$(incoming().bookingId)).data.userId == request.auth.uid &&
+            incoming().amount <= get(/databases/$(database)/documents/bookings/$(incoming().bookingId)).data.totalAmount &&
+            (!('isSample' in incoming()) || incoming().isSample == false)
+          ) ||
+          isAdmin()
+        );
+      allow update: if isVerified() &&
+        isValidId(paymentId) &&
+        isValidPayment(incoming()) &&
+        incoming().bookingId == existing().bookingId &&
+        incoming().userId == existing().userId &&
+        incoming().amount == existing().amount &&
+        incoming().method == existing().method &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(paymentId) && isAdmin();
+    }
+
+    // EXPENSES — Admin only
+    match /expenses/{expenseId} {
+      allow get: if isValidId(expenseId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(expenseId) &&
+        isValidExpense(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/bookings/$(incoming().bookingId)) &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidId(expenseId) &&
+        isValidExpense(incoming()) &&
+        incoming().bookingId == existing().bookingId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['category', 'description', 'amount', 'date', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(expenseId) && isAdmin();
+    }
+
+    // NOTIFICATIONS — Owner/Admin read; owner can mark read; admin creates any, client creates own
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn() && isValidId(notificationId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().createdAt == request.time &&
+        (
+          (incoming().userId == request.auth.uid && incoming().isRead == false) ||
+          isAdmin()
+        );
+      allow update: if isVerified() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (existing().userId == request.auth.uid || isAdmin()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+      allow delete: if isVerified() && isValidId(notificationId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // CONTACT MESSAGES — Public create with strict validation; admin-only read/update/delete
+    match /contactMessages/{messageId} {
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().status == 'New' &&
+        incoming().createdAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(messageId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isVerified() && isValidId(messageId) && isAdmin();
+    }
+
+    // SETTINGS — Public get; admin write
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if isAdmin();
+      allow create: if isVerified() &&
+        isValidId(settingId) &&
+        isValidSetting(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() &&
+        isValidId(settingId) &&
+        isValidSetting(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['companyName', 'tagline', 'phone', 'email', 'address', 'heroHeadline', 'heroDescription', 'sampleSeeded', 'packagesSeeded', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}
